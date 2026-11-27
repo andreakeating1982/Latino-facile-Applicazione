@@ -1,0 +1,1035 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ----------------------------------------------------------------
+   OpenDyslexic: font ad alta leggibilità usato in TUTTA l'app
+   (identico a «Widget metacognitivo per il calcolo di equazioni»).
+   File auto-ospitati in /fonts (woff2 + fallback ttf/otf).
+   ---------------------------------------------------------------- */
+@font-face {
+  font-family: "OpenDyslexic";
+  src:
+    url("/fonts/OpenDyslexic-Regular-v2.woff2") format("woff2"),
+    url("/fonts/OpenDyslexic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src:
+    url("/fonts/OpenDyslexic-Bold-v2.woff2") format("woff2"),
+    url("/fonts/OpenDyslexic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("/fonts/OpenDyslexic-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("/fonts/OpenDyslexic-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Palette e token identici a «Widget metacognitivo per il calcolo di equazioni» */
+:root {
+  --lf-scale: 1;
+  --lf-lh: 1.65;
+  --radius: 0.65rem;
+  --background: oklch(95.5% 0.015 85);
+  --foreground: oklch(26% 0.025 55);
+  --card: oklch(99% 0.005 85);
+  --card-foreground: oklch(26% 0.025 55);
+  --popover: oklch(99% 0.005 85);
+  --popover-foreground: oklch(26% 0.025 55);
+  --primary: oklch(55% 0.115 42);
+  --primary-foreground: oklch(99% 0 0);
+  --secondary: oklch(93.5% 0.012 85);
+  --secondary-foreground: oklch(35% 0.02 55);
+  --muted: oklch(94% 0.01 85);
+  --muted-foreground: oklch(48% 0.02 55);
+  --accent: oklch(93.5% 0.012 85);
+  --accent-foreground: oklch(35% 0.02 55);
+  --destructive: oklch(55% 0.18 25);
+  --destructive-foreground: oklch(99% 0 0);
+  --border: oklch(88% 0.008 85);
+  --input: oklch(88% 0.008 85);
+  --ring: oklch(55% 0.115 42);
+  --sidebar: oklch(98.5% 0 0);
+  --sidebar-foreground: oklch(26% 0.025 55);
+  --sidebar-primary: oklch(55% 0.115 42);
+  --sidebar-primary-foreground: oklch(99% 0 0);
+  --sidebar-accent: oklch(94% 0.01 85);
+  --sidebar-accent-foreground: oklch(26% 0.025 55);
+  --sidebar-border: oklch(88% 0.008 85);
+  --sidebar-ring: oklch(55% 0.115 42);
+  --chart-1: #8b3a1a;
+  --chart-2: #ef6c00;
+  --chart-3: #00acc1;
+  --chart-4: #3949ab;
+  --chart-5: #ffb300;
+}
+
+.dark {
+  --primary: oklch(55% 0.115 42);
+  --primary-foreground: oklch(99% 0 0);
+  --background: oklch(14.1% 0.005 285.823);
+  --foreground: oklch(85% 0.005 65);
+  --card: oklch(21% 0.006 285.885);
+  --card-foreground: oklch(85% 0.005 65);
+  --popover: oklch(21% 0.006 285.885);
+  --popover-foreground: oklch(85% 0.005 65);
+  --secondary: oklch(24% 0.006 286.033);
+  --secondary-foreground: oklch(70% 0.005 65);
+  --muted: oklch(27.4% 0.006 286.033);
+  --muted-foreground: oklch(70.5% 0.015 286.067);
+  --accent: oklch(27.4% 0.006 286.033);
+  --accent-foreground: oklch(92% 0.005 65);
+  --destructive: oklch(70.4% 0.191 22.216);
+  --destructive-foreground: oklch(98.5% 0 0);
+  --border: oklch(100% 0 0 / 12%);
+  --input: oklch(100% 0 0 / 16%);
+  --ring: oklch(55% 0.115 42);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "OpenDyslexic", Cambria, Georgia, serif;
+    line-height: var(--lf-lh, 1.65);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid #b71c1c;
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #8b3a1a;
+    color: #fff6ea;
+  }
+}
+
+/* Rispetta chi preferisce meno animazioni (vestibolare / ipersensibilità) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Barra di accessibilità: stile e griglia mobile 2-2-1 identici al Widget
+   ------------------------------------------------------------------ */
+[role="toolbar"] button {
+  position: relative;
+  z-index: 1;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: inherit;
+  text-transform: uppercase;
+}
+.clone-toolbar-row {
+  display: contents;
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .clone-access-toolbar button::before {
+    content: "";
+    position: absolute;
+    inset: -5px -3px;
+  }
+}
+@media (max-width: 600px) {
+  .clone-access-toolbar {
+    width: calc(100% - 16px);
+    max-width: calc(100% - 16px);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .clone-toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .clone-toolbar-row > [role="group"] {
+    gap: 3px;
+    padding: 4px 3px;
+  }
+  .clone-toolbar-row .clone-toolbar-label {
+    gap: 3px;
+    font-size: 9px;
+    letter-spacing: 0.025em;
+  }
+  .clone-toolbar-row .clone-toolbar-label svg {
+    width: 11px;
+    height: 11px;
+  }
+  .clone-toolbar-row .clone-toolbar-percent {
+    min-width: 34px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Prima pagina (WelcomePage) — identica al Widget delle equazioni
+   ------------------------------------------------------------------ */
+.lf-welcome {
+  width: 100%;
+  background: var(--background);
+  padding: 0 16px 32px;
+  text-transform: uppercase;
+}
+.clone-welcome-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 16px;
+}
+.clone-welcome-card {
+  background: #faf8f5;
+  border: 1px solid #e5e0d8;
+  border-radius: 20px;
+  padding: 20px;
+  width: min(100%, 400px);
+  box-shadow: 0 8px 25px rgba(43, 36, 33, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.clone-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #f0e5df;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.clone-welcome-card h1 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+  color: var(--foreground);
+}
+.clone-welcome-sub {
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  margin: 0 0 16px !important;
+  letter-spacing: 0.025em;
+}
+.clone-welcome-sub strong {
+  color: #8b3a1a;
+  font-weight: 600;
+}
+.clone-welcome-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.clone-welcome-grid input {
+  min-width: 0;
+  background: #faf8f5;
+  border: 1px solid #d6cec4;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--foreground);
+  text-align: center;
+  text-transform: none;
+}
+.clone-welcome-grid input::placeholder {
+  color: #66564c;
+  opacity: 1;
+}
+.clone-welcome-grid input:focus {
+  border-color: #d4b2a0;
+}
+@media (max-width: 440px) {
+  html.lf-large-text .clone-welcome-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.clone-enter {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #98644e;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.clone-enter:not(:disabled) {
+  background: #8b3a1a;
+}
+.clone-enter:disabled {
+  opacity: 1 !important;
+}
+.clone-enter:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+.clone-privacy {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--foreground);
+}
+.clone-privacy summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 6px;
+}
+.clone-privacy p {
+  margin-top: 8px;
+  text-transform: none;
+  line-height: var(--lf-lh, 1.65);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+  .lf-welcome {
+    padding-bottom: 48px;
+  }
+  .clone-welcome-inner {
+    padding-top: 32px;
+  }
+  .clone-welcome-card {
+    padding: 24px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Superfici, card, pulsanti e chip della pagina di lavoro (/app)
+   ------------------------------------------------------------------ */
+@layer components {
+  .font-display {
+    font-family: "OpenDyslexic", Cambria, Georgia, serif;
+  }
+  .paper-bg {
+    background-color: var(--background);
+    background-image: radial-gradient(#722d8d0a 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .card-workspace,
+  .card-paper {
+    background: #faf8f5;
+    border: 1px solid #e5e0d8;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(43, 36, 33, 0.06);
+  }
+  .ink-border {
+    border: 1px solid #d6cec4;
+  }
+
+  /* Pulsanti identici per forma (rettangolo arrotondato 10–12px) e colori
+     a «Widget metacognitivo per il calcolo di equazioni» */
+  .clone-input-buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 448px);
+    margin: 0 auto;
+    gap: 12px;
+  }
+  .clone-action-main {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    color: var(--primary-foreground);
+    background: var(--primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    transition: filter 0.15s;
+  }
+  .clone-action-main svg {
+    flex: none;
+  }
+  .clone-action-main:hover:not(:disabled),
+  .clone-build:hover:not(:disabled),
+  .clone-button:hover:not(:disabled) {
+    filter: brightness(0.94);
+  }
+  .clone-build-wrap {
+    display: flex;
+    justify-content: center;
+    width: min(100%, 448px);
+    margin: 0 auto;
+  }
+  .clone-build {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border: 1.5px solid color-mix(in oklab, var(--primary) 42%, transparent);
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--primary) 7%, #ffffff);
+    color: #8b3a1a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    transition: filter 0.15s, background-color 0.15s;
+  }
+  .clone-button {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-transform: uppercase;
+    transition: filter 0.15s, background-color 0.15s, border-color 0.15s;
+  }
+  .clone-button.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .clone-button.pale {
+    background: var(--secondary);
+    border-color: #d7c5b6;
+    color: var(--foreground);
+  }
+  .clone-button.outline {
+    background: #ffffff;
+    border: 1.5px solid #bd9f8b;
+    color: #743f2a;
+  }
+  .clone-button.outline:hover:not(:disabled) {
+    background: #f5ece3;
+    border-color: #8b3a1a;
+    filter: none;
+  }
+  .clone-button.compact {
+    min-height: 38px;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* Tre pulsanti finali della card risultato: SEMPRE tutti e tre centrati,
+     stessa larghezza e altezza (3 in riga su desktop largo, oppure colonna
+     centrata su mobile / iframe stretto / testo ingrandito — mai 2 + 1 a sinistra) */
+  .lf-result-actions-wrap {
+    container: result-actions / inline-size;
+    width: 100%;
+  }
+  .clone-photo-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1.5px solid #d7c5b6;
+    border-radius: 12px;
+    background: #eee2d5;
+    color: #5a3826;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: normal;
+    word-break: normal;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .clone-photo-btn svg {
+    flex: none;
+  }
+  .clone-photo-btn:hover:not(:disabled) {
+    background: #e5d5c4;
+    border-color: #bd9f8b;
+  }
+  .lf-textarea {
+    background: #ffffff;
+    border: 1.5px solid #cabeb2;
+    border-radius: 12px;
+    color: var(--foreground);
+    line-height: var(--lf-lh, 1.65);
+  }
+  .lf-textarea::placeholder {
+    color: #66564c;
+    opacity: 1;
+  }
+  .lf-subpanel {
+    background: #f4ece1;
+    border: 1px solid #ded2c3;
+    border-radius: 14px;
+  }
+
+  .lf-result-actions {
+    display: grid;
+    grid-template-columns: minmax(0, min(100%, 15rem));
+    grid-auto-rows: 1fr;
+    justify-content: center;
+    justify-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  @container result-actions (min-width: 41rem) {
+    .lf-result-actions {
+      grid-template-columns: repeat(3, minmax(0, 13.25rem));
+      gap: 9px;
+    }
+  }
+  @supports not (container-type: inline-size) {
+    @media (min-width: 780px) {
+      .lf-result-actions {
+        grid-template-columns: repeat(3, minmax(0, 13.25rem));
+        gap: 9px;
+      }
+    }
+  }
+  .lf-result-btn {
+    width: 100%;
+    min-height: 36px;
+    height: 100%;
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1.5px solid #5e3220;
+    border-radius: 10px;
+    background: #743f2a;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(43, 36, 33, 0.14);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    transition: background-color 0.15s, border-color 0.15s, filter 0.15s;
+  }
+  .lf-result-btn svg {
+    flex: none;
+  }
+  .lf-result-btn:hover:not(:disabled) {
+    background: #5e3220;
+    border-color: #4a2618;
+  }
+
+  /* Stato di elaborazione IA coordinato al Widget delle equazioni */
+  .clone-build-status {
+    width: min(100%, 448px);
+    margin: 12px auto 0;
+    padding: 14px 16px;
+    border: 2px solid color-mix(in oklab, var(--primary) 40%, transparent);
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--primary) 5%, #ffffff);
+    color: #8b3a1a;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    text-align: center;
+  }
+  .clone-build-progress {
+    height: 8px;
+    width: 100%;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--primary) 20%, transparent);
+  }
+  .clone-build-progress > div {
+    height: 100%;
+    width: 35%;
+    border-radius: inherit;
+    background: var(--primary);
+    animation: clone-progress 1.7s ease-in-out infinite alternate;
+  }
+  @keyframes clone-progress {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(185%);
+    }
+  }
+
+  /* Numero progressivo davanti a ogni frase colorata (1., 2., 3. …),
+     coordinato a .step-count del Widget delle equazioni */
+  .lf-sentence-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    min-width: 2.15rem;
+    height: 2.15rem;
+    padding: 0 0.45rem;
+    margin-right: 0.35rem;
+    margin-block: 2px;
+    border-radius: 10px;
+    background: #f0e2d5;
+    border: 1px solid #d8cabc;
+    color: #804020;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1;
+    user-select: none;
+  }
+  .lf-hint-bracket {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #1a1a1a;
+  }
+
+  /* Chip delle parole colorate: colori grammaticali INVARIATI */
+  .chip-word {
+    display: inline-block;
+    border-radius: 10px;
+    padding: 4px 10px 5px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    border: 1.5px solid rgba(46, 33, 24, 0.55);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 2px 5px rgba(43, 36, 33, 0.14);
+  }
+  .lf-sentence {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    line-height: max(1.9, var(--lf-lh, 1.65));
+    margin-inline: -5px;
+    padding: 6px 5px;
+  }
+  .lf-sentence::-webkit-scrollbar-thumb {
+    background: #8b3a1a;
+  }
+  @media (max-width: 360px) {
+    .lf-sentence {
+      margin-inline: calc(-5px + min(0px, calc(53.333px - 3.333rem)));
+    }
+    .lf-sentence > .lf-token-wrap {
+      margin-inline: max(1px, calc(8px - 0.3125rem));
+    }
+  }
+  .chip-enclitic {
+    padding: 0.02em 0.11em;
+    border: 1px solid;
+    border-radius: 0.25em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .chip-word:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 10px rgba(43, 36, 33, 0.2);
+    filter: brightness(1.05);
+  }
+  .chip-word:focus-visible {
+    outline: 3px solid #b71c1c;
+    outline-offset: 2px;
+  }
+  @keyframes chip-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  .chip-in {
+    animation: chip-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: min(1.1rem, 7.375cqw);
+    height: min(1.1rem, 7.375cqw);
+    border-radius: 0.35rem;
+    border: 1.5px solid rgba(46, 33, 24, 0.65);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Righello di lettura e modalità ad alto contrasto (identici al Widget,
+   SENZA filtri CSS così i colori dei casi latini restano 100% fedeli)
+   ------------------------------------------------------------------ */
+.lf-ruler-band {
+  display: none;
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 40vh;
+  width: 100%;
+  height: 2.8rem;
+  border-top: 2px solid #7d391c;
+  border-bottom: 2px solid #7d391c;
+  background: #ffffad50;
+  z-index: 1000;
+}
+html.lf-ruler .lf-ruler-band {
+  display: block;
+}
+
+html.lf-hc body,
+html.lf-hc .paper-bg,
+html.lf-hc .lf-welcome {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff;
+}
+html.lf-hc .lf-welcome::after {
+  display: none;
+}
+html.lf-hc .clone-welcome-card,
+html.lf-hc .card-paper,
+html.lf-hc .card-workspace,
+html.lf-hc .lf-subpanel {
+  background: #111111;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: none;
+}
+html.lf-hc .clone-welcome-card h1,
+html.lf-hc .clone-welcome-sub,
+html.lf-hc .clone-privacy,
+html.lf-hc .clone-privacy p,
+html.lf-hc .lf-legend-text,
+html.lf-hc .lf-muted-copy,
+html.lf-hc .lf-hint-bracket {
+  color: #ffffff !important;
+}
+html.lf-hc .clone-welcome-sub strong,
+html.lf-hc .clone-privacy summary,
+html.lf-hc .lf-accent-icon {
+  color: #ffdb7b !important;
+}
+html.lf-hc .clone-welcome-grid input,
+html.lf-hc .lf-textarea {
+  background: #111111;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+html.lf-hc .clone-welcome-grid input::placeholder,
+html.lf-hc .lf-textarea::placeholder {
+  color: #e0e0e0;
+}
+html.lf-hc .clone-action-main,
+html.lf-hc .clone-button.primary,
+html.lf-hc .clone-enter:not(:disabled) {
+  background: #ffdf80;
+  color: #000000;
+  border-color: #ffdf80;
+}
+html.lf-hc .clone-build,
+html.lf-hc .clone-photo-btn,
+html.lf-hc .lf-result-btn,
+html.lf-hc .clone-button.outline {
+  background: #111111;
+  color: #ffdb7b;
+  border-color: #ffdb7b;
+}
+html.lf-hc .lf-sentence-num {
+  background: #222222;
+  color: #ffdb7b;
+  border-color: #ffdb7b;
+}
+html.lf-hc .legend-dot {
+  border-color: #ffffff;
+}
+
+/* Scrollbar sottile e delicata (stesso stile dell'app di riferimento) */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 62, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 62, 0.35);
+}
+
+/* Comandi che aprono il ritaglio: leggibili nelle cornici più strette */
+.lf-photo-actions {
+  container: photo-actions / inline-size;
+}
+@container photo-actions (max-width: 14em) {
+  .lf-photo-actions > button {
+    border-radius: 0.75rem;
+    padding-inline: 10px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Ritaglio foto (baseline 8731/9001 preservata integralmente)
+   ------------------------------------------------------------------ */
+.lf-crop-dialog {
+  overscroll-behavior: none;
+}
+.lf-crop-dialog [data-slot="dialog-header"],
+.lf-crop-dialog [data-slot="dialog-title"] {
+  text-align: center;
+}
+@media (max-width: 285px) {
+  .lf-crop-dialog [data-slot="dialog-header"] {
+    padding-top: calc(44px + 0.25rem);
+  }
+  .lf-crop-dialog [data-slot="dialog-close"] {
+    top: 0;
+    right: 0;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+}
+.lf-crop-scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+.lf-crop-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 4px max(8px, env(safe-area-inset-bottom));
+  container: crop-controls / inline-size;
+}
+.lf-crop-footer > button {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(50% - 4px);
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.35;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+  justify-content: center;
+}
+@container crop-controls (max-width: 14em) {
+  .lf-crop-footer > button {
+    flex-wrap: wrap;
+    column-gap: 4px;
+    row-gap: 0;
+    padding-inline: 4px;
+    border-radius: 0.75rem;
+  }
+}
+@container crop-controls (max-width: 9em) {
+  .lf-crop-footer > button {
+    max-width: 100%;
+  }
+}
+@supports not (container-type: inline-size) {
+  @media (max-width: 420px) {
+    .lf-crop-footer > button {
+      flex-wrap: wrap;
+      column-gap: 4px;
+      row-gap: 0;
+      padding-inline: 4px;
+      border-radius: 0.75rem;
+    }
+  }
+  @media (max-width: 285px) {
+    .lf-crop-footer > button {
+      max-width: 100%;
+    }
+  }
+}
+.lf-crop-move {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* ------------------------------------------------------------------
+   EMBED (cornice dinamica / iframe ad altezza automatica)
+   ------------------------------------------------------------------ */
+html.lf-embedded .min-h-screen,
+html.lf-embedded .min-h-dvh {
+  min-height: 0 !important;
+}
+html.lf-embedded body {
+  min-height: 0 !important;
+}
+@media (max-width: 639px) {
+  .lf-workspace-page {
+    min-height: 0;
+  }
+}
+html.lf-embedded.lf-has-colored-result {
+  overflow-y: scroll;
+}
+html.lf-embedded .lf-welcome {
+  min-height: 0 !important;
+  justify-content: flex-start;
+  padding-top: 20px;
+  padding-bottom: 24px;
+}
+html.lf-embedded .lf-welcome > .clone-welcome-inner,
+html.lf-embedded .lf-welcome > div:first-child {
+  padding-top: 0 !important;
+}
+
+/* Prima pagina come pagina autonoma (fuori dall'iframe) */
+html.lf-welcome-top body {
+  background-color: #ffffff;
+}
+html.lf-welcome-top .lf-welcome {
+  position: relative;
+}
+html.lf-welcome-top .lf-welcome::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  background: linear-gradient(to bottom, rgba(248, 241, 228, 0), #ffffff);
+  pointer-events: none;
+}
